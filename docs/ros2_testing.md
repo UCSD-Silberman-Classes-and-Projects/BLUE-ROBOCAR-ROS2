@@ -89,8 +89,8 @@ ros2 topic echo /scan --once --field angle_min   # ≈ -3.14
 
 ```bash
 ros2 launch oakd_publisher oakd_publisher.launch.py
-ros2 topic hz /oakd/color/image_raw   # ~15 Hz, 1280x720
-ros2 topic hz /oakd/depth/image_raw   # ~15 Hz, 1280x720
+ros2 topic hz /oakd/color/image_raw   # ~10 Hz, 1280x720
+ros2 topic hz /oakd/depth/image_raw   # ~10 Hz, 1280x720
 ```
 
 The OAK-D Pro's active IR is off by default. To enable it for dark or textureless scenes:
@@ -296,7 +296,7 @@ for t in /livox/lidar /livox/imu /scan /oakd/color/image_raw /oakd/depth/image_r
 done
 ```
 
-Expected: `/livox/lidar` and `/scan` ~10 Hz, `/livox/imu` and `/oakd/imu` ~200 Hz, color/depth ~15 Hz (1280×720), `/sensors/core` and `/vesc_odom` ~50 Hz.
+Expected: `/livox/lidar` and `/scan` ~10 Hz, `/livox/imu` and `/oakd/imu` ~200 Hz, color/depth ~10 Hz (1280×720), `/sensors/core` and `/vesc_odom` ~50 Hz.
 
 ### TF tree
 

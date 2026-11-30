@@ -20,7 +20,7 @@ Localization (EKF), SLAM, Nav2, planners and perception are out of scope: they b
 | `/livox/lidar` | `PointCloud2` | PointXYZRTLT with per-point timestamps (`xfer_format: 0`), `livox_frame`, 10 Hz |
 | `/livox/imu` | `Imu` | 200 Hz, accel in g, `livox_frame` |
 | `/scan` | `LaserScan` | ±0.1 m slice of the cloud, ~723 beams |
-| `/oakd/color/image_raw`, `/oakd/depth/image_raw`, `/oakd/*/camera_info` | `Image`, `CameraInfo` | 1280×720 @ 15 Hz, depth aligned to color, `oakd_camera_optical_frame` |
+| `/oakd/color/image_raw`, `/oakd/depth/image_raw`, `/oakd/*/camera_info` | `Image`, `CameraInfo` | 1280×720 @ 10 Hz (USB 2 hub limit), depth aligned to color, `oakd_camera_optical_frame` |
 | `/oakd/imu` | `Imu` | 200 Hz, gyro de-biased at startup (keep the rover still ~5 s), no orientation |
 | `/ackermann_cmd` | `AckermannDriveStamped` | the drive command; + steering = left |
 | `/cmd_vel` | `Twist` | only with `bringup.sh --cmd-vel` |

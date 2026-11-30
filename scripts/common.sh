@@ -88,7 +88,10 @@ trap cleanup EXIT INT TERM
 # ── Checks ────────────────────────────────────────────────────────────────────
 # check_topic <topic> <timeout_s> <ok message> <warn message>
 check_topic() {
-    if timeout "$2" ros2 topic hz "$1" 2>&1 | grep -q "average rate"; then
+    # --foreground: signal only ros2 at the deadline (not the whole process
+    # group, which also killed grep), so ros2 flushes its last report and grep
+    # still sees it. Without it, low-rate topics read as missing.
+    if timeout --foreground "$2" ros2 topic hz "$1" 2>&1 | grep -q "average rate"; then
         ok "$3"
     else
         warn "$4"
@@ -179,8 +182,13 @@ start_lidar() {
     start_bg lidar ros2 launch livox_bringup livox_mid360.launch.py
 }
 
+# OAKD_ARGS: extra oakd_publisher launch arguments, e.g.
+#   OAKD_ARGS="fps:=5 rgb_exposure_us:=9992 rgb_iso:=154 rgb_white_balance_k:=2634" scripts/sensors.sh --oakd
 start_oakd() {
-    start_bg oakd ros2 launch oakd_publisher oakd_publisher.launch.py
+    local -a oakd_args=()
+    read -r -a oakd_args <<< "${OAKD_ARGS:-}"
+    [ "${#oakd_args[@]}" -gt 0 ] && log "OAK-D launch args: ${oakd_args[*]}"
+    start_bg oakd ros2 launch oakd_publisher oakd_publisher.launch.py "${oakd_args[@]}"
     warn "Keep the rover STILL for ~8 s — OAK-D boot + 5 s gyro bias calibration"
 }
 
