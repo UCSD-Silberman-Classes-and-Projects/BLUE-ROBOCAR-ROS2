@@ -33,7 +33,7 @@ TF published here: only static `base_link → livox_frame, oakd_link → {oakd_c
 - `ros2_ws/src/`: `livox_bringup`, `livox_ros_driver2` (git submodule), `oakd_publisher`, `vesc` (`vesc_driver`, `vesc_ackermann`, `vesc_msgs`), `ucsd_robocar_control2_pkg` (trimmed to teleop), `rover_bringup`
 - `scripts/`: `build.sh`, `sensors.sh`, `teleop.sh`, `bringup.sh`, `record.sh`, shared helpers in `common.sh`; logs go to `/tmp/rover/`
 - `docker/`: image, Compose (`rover` and `dev` services), `dev.sh`
-- `docs/`: `reproduction.md`, `docker.md`, `ros2_testing.md`, `software_systems.md`, `robot_hardware.md`
+- `docs/`: `quickstart.md`, `reproduction.md`, `docker.md`, `ros2_testing.md`, `software_systems.md`, `robot_hardware.md`
 
 ## Common commands
 

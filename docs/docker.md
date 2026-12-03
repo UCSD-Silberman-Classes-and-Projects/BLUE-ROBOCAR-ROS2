@@ -71,7 +71,7 @@ The prebuilt image's `rover` user is `1000:1000`. If your host IDs differ (§4 s
 From the repo root:
 
 ```bash
-docker compose -f docker/compose.yaml build
+docker/dev.sh build      # same as: docker compose -f docker/compose.yaml build dev
 # or: docker build -f docker/Dockerfile -t rover:jazzy .   (then set ROVER_IMAGE=rover:jazzy)
 ```
 
@@ -172,6 +172,7 @@ The `rover` service runs the code baked into the image, so a source edit means a
 | Command | What it does |
 |---------|--------------|
 | `docker/dev.sh pull` | Download the latest prebuilt image from ghcr.io (§2) |
+| `docker/dev.sh build` | Build the image locally from `docker/Dockerfile` instead (§2). Set `ROVER_IMAGE=rover:jazzy` in `docker/.env` first |
 | `docker/dev.sh up` | Start `rover-dev` in the background. Pulls (or builds) the image first if there is none |
 | `docker/dev.sh shell` | Open bash inside it, with ROS 2 and the workspaces sourced. `docker/dev.sh shell <cmd>` runs one command |
 | `docker/dev.sh down` | Stop and remove the container. The `rover-home` volume (your logins) stays |
@@ -192,6 +193,7 @@ Do these steps once. Commands starting with `docker/` run **on the Jetson host**
    docker/dev.sh up       # the first run pulls the prebuilt image (several GB)
    docker/dev.sh shell
    ```
+   To build the image yourself instead of pulling it, run `docker/dev.sh build` before `up`, with `ROVER_IMAGE=rover:jazzy` in `docker/.env` (§2). `up` downloads the prebuilt image only when no image by that name exists yet.
    The prompt changes to `rover@<hostname>:/opt/rover-dev$`. Until you build in step 7, a note says the image's copy of the workspace is in use. That's expected.
 4. **Log in to GitHub with a fine-grained token.** Create the token in a browser on any machine:
    1. Go to GitHub → *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* → *Generate new token*.

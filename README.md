@@ -28,17 +28,26 @@ Full parts list, mount frames and wiring notes: [docs/robot_hardware.md](docs/ro
 
 ## Quick start
 
+**New here? Follow [docs/quickstart.md](docs/quickstart.md)** for a step-by-step guide, from Jetson setup to driving.
+
+The short version, on a Jetson that's already set up:
+
 ```bash
-git clone <this-repo-url> && cd <this-repo-url>
-git submodule update --init ros2_ws/src/livox_ros_driver2
+git clone --recurse-submodules https://github.com/UCSD-Silberman-Classes-and-Projects/BLUE-ROBOCAR-ROS2.git
+cd BLUE-ROBOCAR-ROS2
 
-# Host setup once (udev rules, Livox network, Docker + NVIDIA Container Toolkit): docs/docker.md §1
-docker/dev.sh up && docker/dev.sh shell       # persistent dev container on the Jetson
-scripts/build.sh
+# Get the image: pick ONE
+docker/dev.sh pull                                   # A. download the prebuilt image (fast)
+echo "ROVER_IMAGE=rover:jazzy" >> docker/.env \
+  && docker/dev.sh build                             # B. or build it yourself (slow)
 
-scripts/sensors.sh                            # LiDAR + OAK-D, with topic checks
-scripts/teleop.sh                             # keyboard driving (--joy for the F710)
-scripts/bringup.sh --teleop                   # everything at once, driving by hand
+docker/dev.sh up && docker/dev.sh shell              # start the container and enter it
+
+# Inside the container
+scripts/build.sh                                     # then exit and re-enter with docker/dev.sh shell
+scripts/sensors.sh                                   # LiDAR + OAK-D, with topic checks
+scripts/teleop.sh                                    # keyboard driving (--joy for the F710)
+scripts/bringup.sh --teleop                          # everything at once, driving by hand
 ```
 
 Prefer a native install? Follow [docs/reproduction.md](docs/reproduction.md) instead of the Docker steps.
@@ -87,6 +96,7 @@ docs/                         setup, testing and reference guides
 
 ## Documentation
 
+- [Quick start](docs/quickstart.md): step-by-step Docker setup for students, with pull and build options.
 - [Reproduction guide](docs/reproduction.md): native setup from a fresh Jetson (JetPack, ROS 2, Livox SDK, udev, VESC, calibration).
 - [Docker guide](docs/docker.md): building and running everything in a container on the Jetson, and the dev container workflow.
 - [ROS 2 testing guide](docs/ros2_testing.md): what to check for each sensor, teleop, full bringup, and troubleshooting.
